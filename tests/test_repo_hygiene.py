@@ -17,6 +17,8 @@ TEXT_SUFFIXES = {".py", ".ts", ".ps1", ".json", ".md", ".yml", ".yaml", ".toml",
 NOTICE = "Copyright (c) 2026 EmpowSec Corporation"
 TOKEN = re.compile(r"\b(?:csk|rsk|cst|rst)_[A-Za-z0-9]{16,}")
 SLACK_HOOK = re.compile(r"hooks\.slack\.com/services/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+")
+UPSTREAM_COPIES = {Path("spec", "empowsec-api.yaml")}
+"""Verbatim copies of upstream files (UTF-8, refreshed by scripts/update_spec.py): not required to be ASCII."""
 
 
 def files() -> list[Path]:
@@ -41,9 +43,12 @@ def test_text_is_ascii_with_lf_and_has_no_credentials(path: Path) -> None:
     data = path.read_bytes()
     if path.suffix == ".csv":  # sample CSV files: UTF-8 BOM for Excel, CRLF as the csv module writes
         data = data.removeprefix(b"\xef\xbb\xbf").replace(b"\r\n", b"\n")
-    assert data.isascii(), "non-ASCII characters"
+    if path.relative_to(ROOT) in UPSTREAM_COPIES:
+        text = data.decode("utf-8")
+    else:
+        assert data.isascii(), "non-ASCII characters"
+        text = data.decode("ascii")
     assert b"\r" not in data, "CRLF line endings"
-    text = data.decode("ascii")
     for token in TOKEN.findall(text):
         assert "EXAMPLE" in token or "test" in token, f"credential-like value {token[:8]}..."
     assert not SLACK_HOOK.search(text), "Slack webhook URL"
