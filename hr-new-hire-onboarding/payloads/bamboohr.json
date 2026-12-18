@@ -1,0 +1,30 @@
+{
+  "employees": [
+    {
+      "id": "123",
+      "changedFields": ["status", "department"],
+      "fields": {
+        "workEmail": "jane.example@example.com",
+        "firstName": "Jane",
+        "lastName": "Example",
+        "department": "Finance",
+        "jobTitle": "Analyst",
+        "location": "Berlin",
+        "status": "Active"
+      }
+    },
+    {
+      "id": "124",
+      "changedFields": ["status"],
+      "fields": {
+        "workEmail": "john.example@example.com",
+        "firstName": "John",
+        "lastName": "Example",
+        "department": "Sales",
+        "jobTitle": "Account Manager",
+        "location": "Remote",
+        "status": "Inactive"
+      }
+    }
+  ]
+}

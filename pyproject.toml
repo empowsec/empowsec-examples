@@ -1,0 +1,32 @@
+# Tool configuration for the Python recipes. This repository is not a package: every recipe folder
+# stands on its own with its own requirements.txt.
+#
+# Copyright (c) 2026 EmpowSec Corporation. MIT License.
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --import-mode=importlib"
+testpaths = ["tests", "weekly-risk-summary-teams", "hr-new-hire-onboarding", "phishing-report-to-csv-and-excel", "partner-monthly-client-summary", "github-actions-scheduled-report", "zapier-make-webhook-recipes"]
+pythonpath = ["tests", "weekly-risk-summary-teams", "hr-new-hire-onboarding", "phishing-report-to-csv-and-excel", "partner-monthly-client-summary"]
+filterwarnings = ["error"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+mypy_path = ["tests", "weekly-risk-summary-teams", "hr-new-hire-onboarding", "phishing-report-to-csv-and-excel", "partner-monthly-client-summary"]
+files = ["conftest.py", "tests", "scripts", "weekly-risk-summary-teams", "hr-new-hire-onboarding", "phishing-report-to-csv-and-excel", "partner-monthly-client-summary"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "N", "C4", "PT", "RET", "PIE"]
+ignore = ["UP006", "UP007", "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = ["S101", "S105", "S106", "PT011"]
+"conftest.py" = ["S105"]
+"tests/*.py" = ["S101"]
+"scripts/*.py" = ["S310"]
+

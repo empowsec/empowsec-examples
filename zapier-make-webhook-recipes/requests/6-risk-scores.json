@@ -1,0 +1,8 @@
+{
+  "operationId": "companyRiskScores",
+  "purpose": "Risk score distribution and average per department.",
+  "method": "GET",
+  "url": "https://app.empowsec.com/api/v1/company/reports/risk-scores",
+  "headers": { "Authorization": "Bearer csk_your_key", "Accept": "application/json" },
+  "scope": "reports:read"
+}

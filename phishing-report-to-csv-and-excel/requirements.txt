@@ -1,0 +1,4 @@
+# The EmpowSec Python client (brings httpx). Until it is on PyPI, install it from GitHub:
+empowsec @ git+https://github.com/empowsec/empowsec-python@v0.1.0
+# For the Excel workbook (not needed with --no-excel):
+openpyxl>=3.1,<4

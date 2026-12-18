@@ -1,0 +1,2 @@
+﻿company_id,company_name,status,seats_used,seat_limit,seat_limit_type,seat_utilization_percent,training_assignments,training_completed,training_completion_rate,phishing_campaigns,emails_sent,links_clicked,click_rate,sms_campaigns,sms_sent,sms_links_clicked,sms_click_rate,voice_campaigns,calls_placed,calls_answered,key_presses,answer_rate
+101,Acme Corp,active,45,100,hard,45,240,180,75.0,6,540,41,7.6,2,90,9,10.0,1,40,22,5,55.0

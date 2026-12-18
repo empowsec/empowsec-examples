@@ -1,0 +1,17 @@
+{
+  "operationId": "companyCreateUser",
+  "purpose": "Add a new hire. Map name, email, department, job_title and office_location from the trigger.",
+  "method": "POST",
+  "url": "https://app.empowsec.com/api/v1/company/users",
+  "headers": { "Authorization": "Bearer csk_your_key", "Accept": "application/json", "Content-Type": "application/json" },
+  "body": {
+    "name": "Jane Example",
+    "email": "jane.example@example.com",
+    "role": "End User",
+    "department": "Finance",
+    "job_title": "Analyst",
+    "office_location": "Berlin",
+    "send_invite": true
+  },
+  "scope": "users:write"
+}

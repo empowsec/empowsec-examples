@@ -1,0 +1,11 @@
+{
+  "company_id": "121315",
+  "event_name": "person.created",
+  "occurred_at": "2026-12-18T09:00:00.000Z",
+  "payload": {
+    "person": {
+      "id": "343536"
+    }
+  },
+  "meta": {}
+}

@@ -1,0 +1,15 @@
+{
+  "operationId": "companyBulkCreateUsers",
+  "purpose": "Add up to 100 people in one request, for example from a spreadsheet. Each row of data.users reports created, attached, invitation_sent, skipped or failed.",
+  "method": "POST",
+  "url": "https://app.empowsec.com/api/v1/company/users/bulk",
+  "headers": { "Authorization": "Bearer csk_your_key", "Accept": "application/json", "Content-Type": "application/json" },
+  "body": {
+    "users": [
+      { "name": "Jane Example", "email": "jane.example@example.com", "department": "Finance" },
+      { "name": "John Example", "email": "john.example@example.com", "department": "Sales", "office_location": "Remote" }
+    ],
+    "send_invite": true
+  },
+  "scope": "users:write"
+}

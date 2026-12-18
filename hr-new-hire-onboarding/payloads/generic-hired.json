@@ -1,0 +1,12 @@
+{
+  "event": "employee.hired",
+  "employee": {
+    "id": "E-1001",
+    "email": "jane.example@example.com",
+    "first_name": "Jane",
+    "last_name": "Example",
+    "department": "Finance",
+    "job_title": "Analyst",
+    "office_location": "Berlin"
+  }
+}

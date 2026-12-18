@@ -1,0 +1,159 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          {
+            "type": "TextBlock",
+            "text": "EmpowSec weekly security awareness summary",
+            "weight": "Bolder",
+            "size": "Large",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "2026-12-12 to 2026-12-18 (UTC)",
+            "isSubtle": true,
+            "size": "Small",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "Human risk",
+            "weight": "Bolder",
+            "spacing": "Medium",
+            "wrap": true
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Members scored",
+                "value": "47"
+              },
+              {
+                "title": "Average risk score",
+                "value": "31.4 / 100"
+              },
+              {
+                "title": "Low (0-25)",
+                "value": "10"
+              },
+              {
+                "title": "Medium (26-50)",
+                "value": "33"
+              },
+              {
+                "title": "High (51-75)",
+                "value": "3"
+              },
+              {
+                "title": "Critical (76-100)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "Departments with the highest average risk",
+            "weight": "Bolder",
+            "spacing": "Medium",
+            "wrap": true
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Sales",
+                "value": "38.5 (12 members)"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "Phishing simulations (e-mail)",
+            "weight": "Bolder",
+            "spacing": "Medium",
+            "wrap": true
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Campaigns",
+                "value": "3"
+              },
+              {
+                "title": "E-mails sent",
+                "value": "270"
+              },
+              {
+                "title": "Click rate",
+                "value": "7.4 %"
+              },
+              {
+                "title": "Report rate",
+                "value": "23.7 %"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "Campaigns created in this period; rates are over e-mails actually sent.",
+            "isSubtle": true,
+            "size": "Small",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "Training",
+            "weight": "Bolder",
+            "spacing": "Medium",
+            "wrap": true
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Assignments",
+                "value": "120"
+              },
+              {
+                "title": "Completed",
+                "value": "90"
+              },
+              {
+                "title": "Completion rate",
+                "value": "75.0 %"
+              },
+              {
+                "title": "Overdue now",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "Assignments created in this period.",
+            "isSubtle": true,
+            "size": "Small",
+            "wrap": true
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.OpenUrl",
+            "title": "Open EmpowSec",
+            "url": "https://app.empowsec.com"
+          }
+        ]
+      }
+    }
+  ]
+}

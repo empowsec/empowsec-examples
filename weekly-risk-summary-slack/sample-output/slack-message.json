@@ -1,0 +1,151 @@
+{
+  "text": "EmpowSec weekly security awareness summary: average risk score 31.4, phishing click rate 7.4 %, training completion 75.0 %",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "EmpowSec weekly security awareness summary"
+      }
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "2026-12-12 to 2026-12-18 (UTC)"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Human risk*"
+      },
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Members scored*\n47"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Average risk score*\n31.4 / 100"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Low (0-25)*\n10"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Medium (26-50)*\n33"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*High (51-75)*\n3"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Critical (76-100)*\n1"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Departments with the highest average risk*"
+      },
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Sales*\n38.5 (12 members)"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Phishing simulations (e-mail)*"
+      },
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Campaigns*\n3"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*E-mails sent*\n270"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Click rate*\n7.4 %"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Report rate*\n23.7 %"
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Campaigns created in this period; rates are over e-mails actually sent."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Training*"
+      },
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Assignments*\n120"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Completed*\n90"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Completion rate*\n75.0 %"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Overdue now*\n6"
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Assignments created in this period."
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "elements": [
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Open EmpowSec"
+          },
+          "url": "https://app.empowsec.com"
+        }
+      ]
+    }
+  ]
+}

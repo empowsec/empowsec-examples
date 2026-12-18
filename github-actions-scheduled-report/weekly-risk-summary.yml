@@ -1,0 +1,46 @@
+# Posts the weekly EmpowSec summary to Microsoft Teams every Monday at 07:00 UTC.
+# Copy to .github/workflows/ of a PRIVATE repository that also contains the folder
+# weekly-risk-summary-teams/ from https://github.com/empowsec/empowsec-examples.
+#
+# Repository secrets: EMPOWSEC_API_KEY (Company API key, scope reports:read), TEAMS_WEBHOOK_URL.
+#
+# Copyright (c) 2026 EmpowSec Corporation. MIT License.
+name: Weekly EmpowSec summary
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the Teams message instead of posting it
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-empowsec-summary
+  cancel-in-progress: false
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -r weekly-risk-summary-teams/requirements.txt
+
+      - name: Post the summary
+        env:
+          EMPOWSEC_API_KEY: ${{ secrets.EMPOWSEC_API_KEY }}
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          EXTRA_ARGS: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: python weekly-risk-summary-teams/weekly_risk_summary_teams.py $EXTRA_ARGS

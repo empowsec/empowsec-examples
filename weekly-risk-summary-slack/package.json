@@ -1,0 +1,34 @@
+{
+  "name": "empowsec-weekly-risk-summary-slack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Posts a weekly EmpowSec risk, phishing and training summary to a Slack channel (incoming webhook, Block Kit).",
+  "license": "MIT",
+  "author": "EmpowSec Corporation <support@empowsec.com> (https://empowsec.com)",
+  "homepage": "https://github.com/empowsec/empowsec-examples/tree/main/weekly-risk-summary-slack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/empowsec/empowsec-examples.git",
+    "directory": "weekly-risk-summary-slack"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dry-run": "node dist/index.js --dry-run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@empowsec/api": "github:empowsec/empowsec-js#v0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

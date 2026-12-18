@@ -1,0 +1,9 @@
+{
+  "operationId": "companyTrainingReport",
+  "purpose": "Training figures for assignments created in a date range, for a weekly digest or a spreadsheet row.",
+  "method": "GET",
+  "url": "https://app.empowsec.com/api/v1/company/reports/training",
+  "query": { "start_date": "2026-11-01", "end_date": "2026-11-30" },
+  "headers": { "Authorization": "Bearer csk_your_key", "Accept": "application/json" },
+  "scope": "reports:read"
+}

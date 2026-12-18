@@ -1,0 +1,9 @@
+{
+  "operationId": "companyUpdateUser",
+  "purpose": "Deactivate a leaver (keeps their training history). Replace 42 with the id from step 1.",
+  "method": "PUT",
+  "url": "https://app.empowsec.com/api/v1/company/users/42",
+  "headers": { "Authorization": "Bearer csk_your_key", "Accept": "application/json", "Content-Type": "application/json" },
+  "body": { "is_active": false },
+  "scope": "users:write"
+}

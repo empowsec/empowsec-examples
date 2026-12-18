@@ -1,0 +1,110 @@
+{
+  "weekly-risk-summary-teams": {
+    "language": "Python",
+    "api": "Company",
+    "scopes": [
+      "reports:read"
+    ],
+    "operations": [
+      "companyRiskScores",
+      "companyPhishingReport",
+      "companyTrainingReport"
+    ]
+  },
+  "weekly-risk-summary-slack": {
+    "language": "TypeScript",
+    "api": "Company",
+    "scopes": [
+      "reports:read"
+    ],
+    "operations": [
+      "companyRiskScores",
+      "companyPhishingReport",
+      "companyTrainingReport"
+    ]
+  },
+  "hr-new-hire-onboarding": {
+    "language": "Python",
+    "api": "Company",
+    "scopes": [
+      "users:read",
+      "users:write",
+      "users:delete"
+    ],
+    "operations": [
+      "companyListUsers",
+      "companyCreateUser",
+      "companyUpdateUser",
+      "companyRemoveUser"
+    ]
+  },
+  "overdue-training-reminder": {
+    "language": "PowerShell",
+    "api": "Company",
+    "scopes": [
+      "users:read"
+    ],
+    "operations": [
+      "companyIssueToken",
+      "companyListUsers",
+      "companyGetUserTraining"
+    ]
+  },
+  "phishing-report-to-csv-and-excel": {
+    "language": "Python",
+    "api": "Company",
+    "scopes": [
+      "reports:read"
+    ],
+    "operations": [
+      "companyPhishingReport",
+      "companySmsReport",
+      "companyVoiceReport"
+    ]
+  },
+  "partner-monthly-client-summary": {
+    "language": "Python",
+    "api": "Partner",
+    "scopes": [
+      "reports:read"
+    ],
+    "operations": [
+      "partnerUsageReport",
+      "partnerTrainingReport",
+      "partnerPhishingReport",
+      "partnerSmsReport",
+      "partnerVoiceReport"
+    ]
+  },
+  "github-actions-scheduled-report": {
+    "language": "GitHub Actions",
+    "api": "Company",
+    "scopes": [
+      "reports:read"
+    ],
+    "operations": [
+      "companyRiskScores",
+      "companyPhishingReport",
+      "companyTrainingReport",
+      "companySmsReport",
+      "companyVoiceReport"
+    ]
+  },
+  "zapier-make-webhook-recipes": {
+    "language": "No code",
+    "api": "Company",
+    "scopes": [
+      "users:read",
+      "users:write",
+      "reports:read"
+    ],
+    "operations": [
+      "companyListUsers",
+      "companyCreateUser",
+      "companyUpdateUser",
+      "companyBulkCreateUsers",
+      "companyTrainingReport",
+      "companyRiskScores"
+    ]
+  }
+}

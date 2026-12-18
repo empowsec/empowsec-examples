@@ -1,0 +1,9 @@
+{
+  "operationId": "companyListUsers",
+  "purpose": "Look a person up by e-mail address before creating or changing them (search is a partial match: keep only the row whose email is equal).",
+  "method": "GET",
+  "url": "https://app.empowsec.com/api/v1/company/users",
+  "query": { "search": "jane.example@example.com", "per_page": 100 },
+  "headers": { "Authorization": "Bearer csk_your_key", "Accept": "application/json" },
+  "scope": "users:read"
+}

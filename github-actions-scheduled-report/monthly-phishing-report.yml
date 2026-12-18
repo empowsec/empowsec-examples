@@ -1,0 +1,50 @@
+# Exports last month's EmpowSec phishing report (CSV + Excel) on the 2nd of every month at 06:00 UTC
+# and keeps it as a workflow artifact for 30 days.
+# Copy to .github/workflows/ of a PRIVATE repository that also contains the folder
+# phishing-report-to-csv-and-excel/ from https://github.com/empowsec/empowsec-examples.
+# Artifacts of public repositories can be downloaded by anyone: never run this in a public repository.
+#
+# Repository secret: EMPOWSEC_API_KEY (Company API key, scope reports:read).
+#
+# Copyright (c) 2026 EmpowSec Corporation. MIT License.
+name: Monthly EmpowSec phishing report
+
+on:
+  schedule:
+    - cron: '0 6 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Refuse to run in a public repository
+        if: ${{ !github.event.repository.private }}
+        run: |
+          echo "This workflow writes your phishing results to a downloadable artifact. Run it in a private repository."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -r phishing-report-to-csv-and-excel/requirements.txt
+
+      - name: Export
+        env:
+          EMPOWSEC_API_KEY: ${{ secrets.EMPOWSEC_API_KEY }}
+        run: python phishing-report-to-csv-and-excel/phishing_report_export.py --out reports
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: empowsec-phishing-report
+          path: reports/
+          retention-days: 30
+          if-no-files-found: error

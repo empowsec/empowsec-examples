@@ -1,0 +1,7 @@
+{
+  "event": "employee.terminated",
+  "employee": {
+    "id": "E-1001",
+    "email": "jane.example@example.com"
+  }
+}
