@@ -35,7 +35,7 @@ messages actually sent.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt           # EmpowSec client from GitHub
+pip install -r requirements.txt           # EmpowSec client
 export EMPOWSEC_API_KEY="rsk_..."         # Partner API key, scope reports:read; see .env.example
 ```
 

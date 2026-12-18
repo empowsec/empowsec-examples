@@ -38,12 +38,12 @@ key with only the scopes in the table. API access must be part of your plan (oth
 `API_NOT_INCLUDED`).
 
 **Client libraries.** The Python recipes use the [`empowsec`](https://github.com/empowsec/empowsec-python)
-package and the TypeScript recipe uses [`@empowsec/api`](https://github.com/empowsec/empowsec-js).
-Until they are published on PyPI and npm, the recipes install them from GitHub:
+package from PyPI and the TypeScript recipe uses [`@empowsec/api`](https://github.com/empowsec/empowsec-js)
+from npm:
 
 ```bash
-pip install "empowsec @ git+https://github.com/empowsec/empowsec-python@v0.1.0"
-npm install github:empowsec/empowsec-js#v0.1.0
+pip install empowsec
+npm install @empowsec/api
 ```
 
 The PowerShell recipe has no dependencies (`Invoke-WebRequest` only).
@@ -75,11 +75,11 @@ All tests run offline: HTTP requests are answered from the examples in
 ```bash
 # Python recipes (3.9+)
 python -m venv .venv && . .venv/bin/activate
-pip install "empowsec @ git+https://github.com/empowsec/empowsec-python@v0.1.0" -r requirements-dev.txt
+pip install -r requirements-dev.txt
 pytest
 ruff check . && ruff format --check . && mypy
 
-# TypeScript recipe (Node.js 20+)
+# TypeScript recipe (Node.js 22+)
 cd weekly-risk-summary-slack && npm install && npm run typecheck && npm test
 
 # PowerShell recipe

@@ -31,7 +31,7 @@ so spreadsheet programs never run them as formulas.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt          # EmpowSec client from GitHub, openpyxl
+pip install -r requirements.txt          # EmpowSec client, openpyxl
 export EMPOWSEC_API_KEY="csk_..."        # scope reports:read; see .env.example
 ```
 

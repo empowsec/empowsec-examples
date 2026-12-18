@@ -37,7 +37,7 @@ simulation results and training progress of the last seven days, as an Adaptive 
 
    ```bash
    python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt                    # installs the EmpowSec client from GitHub
+   pip install -r requirements.txt                    # installs the EmpowSec client
    ```
 
 4. **Configure** with environment variables (see [`.env.example`](.env.example)):

@@ -6,7 +6,7 @@ summary as the [Teams recipe](../weekly-risk-summary-teams), in TypeScript.
 
 | | |
 |---|---|
-| Language | TypeScript, Node.js 20+ |
+| Language | TypeScript, Node.js 22+ |
 | API | Company API: `GET /api/v1/company/reports/risk-scores`, `/reports/phishing`, `/reports/training` (3 requests a run) |
 | Scopes | `reports:read` |
 | Changes data | No |
@@ -30,7 +30,7 @@ summary as the [Teams recipe](../weekly-risk-summary-teams), in TypeScript.
 3. **Install and build:**
 
    ```bash
-   npm install          # installs the EmpowSec client from GitHub
+   npm install          # installs the EmpowSec client
    npm run build
    ```
 
