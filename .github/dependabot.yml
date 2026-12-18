@@ -4,11 +4,19 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The requirement files give minimum versions; raise them only when a fix needs it.
+    versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
   - package-ecosystem: npm
     directory: /weekly-risk-summary-slack
     schedule:
       interval: weekly
+    ignore:
+      # @types/node follows the oldest supported Node.js (engines); TypeScript majors are evaluated by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
