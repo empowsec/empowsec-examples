@@ -35,7 +35,7 @@ messages actually sent.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt           # EmpowSec client
+pip install -r requirements.txt           # empowsec client
 export EMPOWSEC_API_KEY="rsk_..."         # Partner API key, scope reports:read; see .env.example
 ```
 
@@ -80,7 +80,7 @@ for the example data of the API description:
 
 | Problem | Fix |
 |---|---|
-| `EmpowSec API error: ... 401` | Key missing, wrong or revoked, or a Company key (`csk_`): use a Partner key (`rsk_`). |
+| `empowsec API error: ... 401` | Key missing, wrong or revoked, or a Company key (`csk_`): use a Partner key (`rsk_`). |
 | `... 403 ... Missing required scope: reports:read` | Give the key `reports:read`. |
 | `... 403 API_NOT_INCLUDED` | API access is not part of your partner plan. |
 | A client shows `Company 123` | The company appears in a report but not in the usage report (for example, deleted during the month). |

@@ -2,9 +2,9 @@
   "name": "empowsec-weekly-risk-summary-slack",
   "version": "0.1.0",
   "private": true,
-  "description": "Posts a weekly EmpowSec risk, phishing and training summary to a Slack channel (incoming webhook, Block Kit).",
+  "description": "Posts a weekly empowsec risk, phishing and training summary to a Slack channel (incoming webhook, Block Kit).",
   "license": "MIT",
-  "author": "EmpowSec Corporation <support@empowsec.com> (https://empowsec.com)",
+  "author": "empowsec Corporation <support@empowsec.com> (https://empowsec.com)",
   "homepage": "https://github.com/empowsec/empowsec-examples/tree/main/weekly-risk-summary-slack",
   "repository": {
     "type": "git",

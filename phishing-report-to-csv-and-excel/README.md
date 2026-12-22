@@ -1,6 +1,6 @@
 # Monthly phishing report to CSV and Excel
 
-Exports last month's phishing simulation results (e-mail, SMS and voice) from EmpowSec into CSV files
+Exports last month's phishing simulation results (e-mail, SMS and voice) from empowsec into CSV files
 and one Excel workbook with a sheet per table: for the monthly security report, an auditor, or a
 spreadsheet you keep over time.
 
@@ -31,7 +31,7 @@ so spreadsheet programs never run them as formulas.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt          # EmpowSec client, openpyxl
+pip install -r requirements.txt          # empowsec client, openpyxl
 export EMPOWSEC_API_KEY="csk_..."        # scope reports:read; see .env.example
 ```
 
@@ -66,7 +66,7 @@ campaign_id,campaign_name,created_at,sent,opened,clicked,reported,click_rate,ski
 
 | Problem | Fix |
 |---|---|
-| `EmpowSec API error: ... 401` | Key missing, wrong or revoked, or a Partner key: use a Company key (`csk_`). |
+| `empowsec API error: ... 401` | Key missing, wrong or revoked, or a Partner key: use a Company key (`csk_`). |
 | `... 403 ... Missing required scope` | Give the key `reports:read` or `phishing:read`. |
 | `... 422 VALIDATION_ERROR` | `--end` before `--start`, or a date in the wrong format (`YYYY-MM-DD`). |
 | `ModuleNotFoundError: openpyxl` | `pip install openpyxl`, or use `--no-excel`. |

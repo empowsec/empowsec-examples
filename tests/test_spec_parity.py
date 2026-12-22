@@ -1,7 +1,7 @@
 """Every recipe uses only operations of spec/empowsec-api.yaml, and catalog.json and the READMEs say
 exactly which operations and scopes each recipe needs.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations

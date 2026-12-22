@@ -1,4 +1,4 @@
-"""Offline tests of the Teams weekly summary. Copyright (c) 2026 EmpowSec Corporation. MIT License."""
+"""Offline tests of the Teams weekly summary. Copyright (c) 2026 empowsec Corporation. MIT License."""
 
 from __future__ import annotations
 
@@ -151,4 +151,4 @@ def test_main_needs_a_webhook_url(capsys: pytest.CaptureFixture[str]) -> None:
 def test_main_reports_api_errors(api: respx.MockRouter, capsys: pytest.CaptureFixture[str]) -> None:
     mock_operation(api, "companyRiskScores", status=403, json=example("companyRiskScores", "403"))
     assert recipe.main(["--dry-run"]) == 1
-    assert "EmpowSec API error" in capsys.readouterr().err
+    assert "empowsec API error" in capsys.readouterr().err

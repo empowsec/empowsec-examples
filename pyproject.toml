@@ -1,7 +1,7 @@
 # Tool configuration for the Python recipes. This repository is not a package: every recipe folder
 # stands on its own with its own requirements.txt.
 #
-# Copyright (c) 2026 EmpowSec Corporation. MIT License.
+# Copyright (c) 2026 empowsec Corporation. MIT License.
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers --import-mode=importlib"

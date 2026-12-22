@@ -1,4 +1,4 @@
-# The EmpowSec Python client (brings httpx):
+# The empowsec Python client (brings httpx):
 empowsec>=0.1.0,<0.2
 flask>=3.0,<4
 # Production server (optional): waitress>=3

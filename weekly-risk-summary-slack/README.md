@@ -25,12 +25,12 @@ summary as the [Teams recipe](../weekly-risk-summary-teams), in TypeScript.
 1. **Slack webhook.** Create a Slack app (api.slack.com/apps > *Create New App* > *From scratch*),
    turn on *Incoming Webhooks*, *Add New Webhook to Workspace* and pick the channel. Copy the URL
    (`https://hooks.slack.com/services/...`) and treat it as a secret.
-2. **EmpowSec key.** In EmpowSec, company settings > API, create an API key with only
+2. **empowsec key.** In empowsec, company settings > API, create an API key with only
    `reports:read`.
 3. **Install and build:**
 
    ```bash
-   npm install          # installs the EmpowSec client
+   npm install          # installs the empowsec client
    npm run build
    ```
 
@@ -42,7 +42,7 @@ summary as the [Teams recipe](../weekly-risk-summary-teams), in TypeScript.
    | `EMPOWSEC_CLIENT_ID`, `EMPOWSEC_CLIENT_SECRET` | instead of the key | OAuth client with `reports:read` |
    | `SLACK_WEBHOOK_URL` | yes, unless `--dry-run` | Incoming webhook URL |
    | `SUMMARY_TITLE` | no | Message title |
-   | `EMPOWSEC_APP_URL` | no | Target of the *Open EmpowSec* button |
+   | `EMPOWSEC_APP_URL` | no | Target of the *Open empowsec* button |
 
 ## Run
 
@@ -69,14 +69,14 @@ to see it before posting.
 data of the API description. The notification text reads:
 
 ```
-EmpowSec weekly security awareness summary: average risk score 31.4, phishing click rate 7.4 %, training completion 75.0 %
+empowsec weekly security awareness summary: average risk score 31.4, phishing click rate 7.4 %, training completion 75.0 %
 ```
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `EmpowSec API error: ... 401` | Key missing, wrong or revoked, or a Partner key (`rsk_`): use a Company key (`csk_`). |
+| `empowsec API error: ... 401` | Key missing, wrong or revoked, or a Partner key (`rsk_`): use a Company key (`csk_`). |
 | `... 403 ... Missing required scope` | Give the key `reports:read`. |
 | `... 429` | More than 60 requests a minute for this key; the client waits and retries. |
 | `Slack webhook answered HTTP 403: invalid_token` / `404: no_service` | The webhook was removed or the app uninstalled; create a new one. |

@@ -5,9 +5,9 @@ one Markdown page per client, ready for quarterly business reviews.
     python partner_client_summary.py                       # last calendar month
     python partner_client_summary.py --month 2026-11 --out qbr
 
-Read-only: the script changes nothing in EmpowSec.
+Read-only: the script changes nothing in empowsec.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations
@@ -205,7 +205,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         with PartnerClient() as client:
             rows = collect(client, start, end)
     except EmpowSecError as error:
-        print(f"EmpowSec API error: {error}", file=sys.stderr)
+        print(f"empowsec API error: {error}", file=sys.stderr)
         return 1
     if args.active_only:
         rows = [row for row in rows if row["status"] == "active"]

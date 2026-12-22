@@ -1,12 +1,12 @@
 <#
     Offline tests for Send-OverdueTrainingReminder.ps1. No test framework needed: runs in Windows
-    PowerShell 5.1 and PowerShell 7. HTTP is answered by a fake Invoke-HttpJson; the EmpowSec answers
+    PowerShell 5.1 and PowerShell 7. HTTP is answered by a fake Invoke-HttpJson; the empowsec answers
     follow the examples of spec/empowsec-api.yaml.
 
         powershell -NoProfile -File tests/Send-OverdueTrainingReminder.Tests.ps1
         pwsh -NoProfile -File tests/Send-OverdueTrainingReminder.Tests.ps1
 
-    Copyright (c) 2026 EmpowSec Corporation. MIT License.
+    Copyright (c) 2026 empowsec Corporation. MIT License.
 #>
 $ErrorActionPreference = 'Stop'
 . (Join-Path (Split-Path -Parent $PSScriptRoot) 'Send-OverdueTrainingReminder.ps1')

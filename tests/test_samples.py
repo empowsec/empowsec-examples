@@ -2,7 +2,7 @@
 
 Regenerate after a change: UPDATE_SAMPLES=1 pytest tests/test_samples.py
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations

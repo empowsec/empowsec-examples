@@ -1,11 +1,11 @@
 {
-  "text": "EmpowSec weekly security awareness summary: average risk score 31.4, phishing click rate 7.4 %, training completion 75.0 %",
+  "text": "empowsec weekly security awareness summary: average risk score 31.4, phishing click rate 7.4 %, training completion 75.0 %",
   "blocks": [
     {
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "EmpowSec weekly security awareness summary"
+        "text": "empowsec weekly security awareness summary"
       }
     },
     {
@@ -141,7 +141,7 @@
           "type": "button",
           "text": {
             "type": "plain_text",
-            "text": "Open EmpowSec"
+            "text": "Open empowsec"
           },
           "url": "https://app.empowsec.com"
         }

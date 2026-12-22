@@ -1,6 +1,6 @@
 # Overdue training reminders to managers
 
-Finds everyone with overdue security awareness training in EmpowSec, looks up their manager in
+Finds everyone with overdue security awareness training in empowsec, looks up their manager in
 Microsoft Entra ID, and sends each manager one e-mail listing their people and courses, through
 Microsoft Graph `sendMail` from a shared mailbox. Run it with `-WhatIf` first: it reads everything,
 shows who would get which reminder, and sends nothing.
@@ -11,19 +11,19 @@ shows who would get which reminder, and sends nothing.
 | API | Company API: `GET /api/v1/company/users` (100 per page), `GET /api/v1/company/users/{id}/training` (one per member) |
 | Scopes | `users:read` |
 | Microsoft Graph | Application permissions `User.Read.All` (manager lookup) and `Mail.Send` (restricted to one mailbox, see below) |
-| Changes data | Sends e-mail. Nothing changes in EmpowSec. `-WhatIf` sends nothing |
+| Changes data | Sends e-mail. Nothing changes in empowsec. `-WhatIf` sends nothing |
 
 "Overdue" is the API's `is_overdue`: not completed, past the due date, not exempt and not archived.
 
 ## Setup
 
-### 1. EmpowSec
+### 1. empowsec
 
 Company settings > API: create an API key with only `users:read`.
 
 ### 2. Entra app registration
 
-1. Entra admin center > App registrations > *New registration* ("EmpowSec training reminders").
+1. Entra admin center > App registrations > *New registration* ("empowsec training reminders").
 2. *API permissions* > Microsoft Graph > **Application permissions**: `Mail.Send` and
    `User.Read.All`. *Grant admin consent*.
 3. *Certificates & secrets*: create a client secret (or use a certificate and adapt
@@ -40,7 +40,7 @@ Connect-ExchangeOnline
 # A mail-enabled security group that contains only the sender mailbox
 New-DistributionGroup -Name 'EmpowSec reminder senders' -Type Security -Members security-awareness@example.com
 New-ApplicationAccessPolicy -AppId '<client id>' -PolicyScopeGroupId 'EmpowSec reminder senders' `
-    -AccessRight RestrictAccess -Description 'EmpowSec reminders: send only as the reminder mailbox'
+    -AccessRight RestrictAccess -Description 'empowsec reminders: send only as the reminder mailbox'
 
 # Check: Granted for the sender, Denied for everyone else
 Test-ApplicationAccessPolicy -Identity security-awareness@example.com -AppId '<client id>'
@@ -55,7 +55,7 @@ Mail.Send'`), the successor of application access policies; either keeps the app
 
 | Variable | Meaning |
 |---|---|
-| `EMPOWSEC_API_KEY` (or `EMPOWSEC_CLIENT_ID` + `EMPOWSEC_CLIENT_SECRET`) | EmpowSec Company API credential |
+| `EMPOWSEC_API_KEY` (or `EMPOWSEC_CLIENT_ID` + `EMPOWSEC_CLIENT_SECRET`) | empowsec Company API credential |
 | `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET` | The app registration |
 | `GRAPH_SENDER` | Sender mailbox (or `-From`) |
 | `REMINDER_FALLBACK_RECIPIENT` | Optional (or `-FallbackRecipient`): gets the reminders of people without a manager |
@@ -118,12 +118,12 @@ The e-mail to Mary Manager:
 
 | Message | Fix |
 |---|---|
-| `EmpowSec answered HTTP 401` | Key missing, wrong or revoked, or a Partner key (`rsk_`): use a Company key (`csk_`). |
-| `EmpowSec answered HTTP 403 ... Missing required scope: users:read` | Give the key `users:read`. |
-| `EmpowSec answered HTTP 429` | The script waits for `Retry-After` and repeats (3 times). Raise `-DelayMilliseconds` if it keeps happening. |
+| `empowsec answered HTTP 401` | Key missing, wrong or revoked, or a Partner key (`rsk_`): use a Company key (`csk_`). |
+| `empowsec answered HTTP 403 ... Missing required scope: users:read` | Give the key `users:read`. |
+| `empowsec answered HTTP 429` | The script waits for `Retry-After` and repeats (3 times). Raise `-DelayMilliseconds` if it keeps happening. |
 | `Microsoft Graph answered HTTP 403 ... ErrorAccessDenied` on sendMail | The access policy does not cover the sender, or has not applied yet. |
 | `Microsoft Graph answered HTTP 403 ... Authorization_RequestDenied` | Admin consent for `User.Read.All` is missing. |
-| Everyone lands under `(no manager)` | The EmpowSec e-mail addresses do not match `mail` or `userPrincipalName` in Entra ID, or managers are not set there. |
+| Everyone lands under `(no manager)` | The empowsec e-mail addresses do not match `mail` or `userPrincipalName` in Entra ID, or managers are not set there. |
 
 ## Tests
 

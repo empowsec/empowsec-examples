@@ -1,11 +1,11 @@
-# Posts the weekly EmpowSec summary to Microsoft Teams every Monday at 07:00 UTC.
+# Posts the weekly empowsec summary to Microsoft Teams every Monday at 07:00 UTC.
 # Copy to .github/workflows/ of a PRIVATE repository that also contains the folder
 # weekly-risk-summary-teams/ from https://github.com/empowsec/empowsec-examples.
 #
 # Repository secrets: EMPOWSEC_API_KEY (Company API key, scope reports:read), TEAMS_WEBHOOK_URL.
 #
-# Copyright (c) 2026 EmpowSec Corporation. MIT License.
-name: Weekly EmpowSec summary
+# Copyright (c) 2026 empowsec Corporation. MIT License.
+name: Weekly empowsec summary
 
 on:
   schedule:

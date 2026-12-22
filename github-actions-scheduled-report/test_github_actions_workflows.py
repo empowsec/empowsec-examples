@@ -1,4 +1,4 @@
-"""Checks of the workflow recipes (offline). Copyright (c) 2026 EmpowSec Corporation. MIT License."""
+"""Checks of the workflow recipes (offline). Copyright (c) 2026 empowsec Corporation. MIT License."""
 
 from __future__ import annotations
 

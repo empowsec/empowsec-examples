@@ -1,4 +1,4 @@
-# Exports last month's EmpowSec phishing report (CSV + Excel) on the 2nd of every month at 06:00 UTC
+# Exports last month's empowsec phishing report (CSV + Excel) on the 2nd of every month at 06:00 UTC
 # and keeps it as a workflow artifact for 30 days.
 # Copy to .github/workflows/ of a PRIVATE repository that also contains the folder
 # phishing-report-to-csv-and-excel/ from https://github.com/empowsec/empowsec-examples.
@@ -6,8 +6,8 @@
 #
 # Repository secret: EMPOWSEC_API_KEY (Company API key, scope reports:read).
 #
-# Copyright (c) 2026 EmpowSec Corporation. MIT License.
-name: Monthly EmpowSec phishing report
+# Copyright (c) 2026 empowsec Corporation. MIT License.
+name: Monthly empowsec phishing report
 
 on:
   schedule:

@@ -1,4 +1,4 @@
-"""Offline tests of the partner client summary. Copyright (c) 2026 EmpowSec Corporation. MIT License."""
+"""Offline tests of the partner client summary. Copyright (c) 2026 empowsec Corporation. MIT License."""
 
 from __future__ import annotations
 
@@ -119,4 +119,4 @@ def test_main_reports_api_errors(
     monkeypatch.setenv("EMPOWSEC_API_KEY", "rsk_test_EXAMPLEpartnerKEY0000000000000000")
     mock_operation(api, "partnerUsageReport", status=403, json=example("partnerUsageReport", "403"))
     assert main(["--month", "2026-11"]) == 1
-    assert "EmpowSec API error" in capsys.readouterr().err
+    assert "empowsec API error" in capsys.readouterr().err

@@ -1,4 +1,4 @@
-"""The ready-made requests match the API description. Copyright (c) 2026 EmpowSec Corporation. MIT License."""
+"""The ready-made requests match the API description. Copyright (c) 2026 empowsec Corporation. MIT License."""
 
 from __future__ import annotations
 

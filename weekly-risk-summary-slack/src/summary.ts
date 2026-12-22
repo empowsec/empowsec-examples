@@ -1,9 +1,9 @@
-// Builds the weekly EmpowSec summary as a Slack Block Kit message.
+// Builds the weekly empowsec summary as a Slack Block Kit message.
 //
-// Copyright (c) 2026 EmpowSec Corporation. MIT License.
+// Copyright (c) 2026 empowsec Corporation. MIT License.
 import type { CompanyClient, CompanyPhishingReport, CompanyTrainingReport, RiskScoreReport } from '@empowsec/api';
 
-export const DEFAULT_TITLE = 'EmpowSec weekly security awareness summary';
+export const DEFAULT_TITLE = 'empowsec weekly security awareness summary';
 export const DEFAULT_APP_URL = 'https://app.empowsec.com';
 
 export interface WeeklySummary {
@@ -149,7 +149,7 @@ export function buildMessage(summary: WeeklySummary, options: MessageOptions = {
     elements: [
       {
         type: 'button',
-        text: { type: 'plain_text', text: 'Open EmpowSec' },
+        text: { type: 'plain_text', text: 'Open empowsec' },
         url: options.appUrl ?? DEFAULT_APP_URL,
       },
     ],

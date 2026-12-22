@@ -1,9 +1,9 @@
-# EmpowSec API examples
+# empowsec API examples
 
 [![CI](https://github.com/empowsec/empowsec-examples/actions/workflows/ci.yml/badge.svg)](https://github.com/empowsec/empowsec-examples/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Small, copy-paste-ready recipes for the [EmpowSec](https://empowsec.com) **Company API** and
+Small, copy-paste-ready recipes for the [empowsec](https://empowsec.com) **Company API** and
 **Partner API**: post a weekly security awareness summary to Teams or Slack, onboard new hires from
 your HR system, remind managers of overdue training, export phishing reports, and build monthly
 client summaries as an MSP.
@@ -15,7 +15,7 @@ output), a `.env.example`, and offline tests. Take the folder you need and adapt
 |---|---|---|---|---|
 | [weekly-risk-summary-teams](weekly-risk-summary-teams) | Python | Company | `reports:read` | Risk scores, phishing and training of the last 7 days to a Teams channel (Workflows webhook, Adaptive Card) |
 | [weekly-risk-summary-slack](weekly-risk-summary-slack) | TypeScript | Company | `reports:read` | The same summary to Slack (incoming webhook, Block Kit) |
-| [hr-new-hire-onboarding](hr-new-hire-onboarding) | Python (Flask) | Company | `users:read`, `users:write` (`users:delete`) | HR webhooks (generic signed JSON, BambooHR, Personio) to EmpowSec users: create, update, reactivate, deactivate; idempotent, dry run |
+| [hr-new-hire-onboarding](hr-new-hire-onboarding) | Python (Flask) | Company | `users:read`, `users:write` (`users:delete`) | HR webhooks (generic signed JSON, BambooHR, Personio) to empowsec users: create, update, reactivate, deactivate; idempotent, dry run |
 | [overdue-training-reminder](overdue-training-reminder) | PowerShell 5.1 / 7 | Company | `users:read` | One e-mail per manager listing their people's overdue training, through Microsoft Graph; `-WhatIf` dry run |
 | [phishing-report-to-csv-and-excel](phishing-report-to-csv-and-excel) | Python | Company | `reports:read` | Monthly e-mail, SMS and voice simulation results to CSV and an Excel workbook |
 | [partner-monthly-client-summary](partner-monthly-client-summary) | Python | Partner | `reports:read` | One CSV row and one Markdown page per client company, for QBRs |
@@ -105,5 +105,5 @@ privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 EmpowSec Corporation. Use of the EmpowSec API is governed by the
-[EmpowSec Terms of Service](https://www.empowsec.com/en/terms).
+[MIT](LICENSE). Copyright (c) 2026 empowsec Corporation. Use of the empowsec API is governed by the
+[empowsec Terms of Service](https://www.empowsec.com/en/terms).

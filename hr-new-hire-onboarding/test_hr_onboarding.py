@@ -1,4 +1,4 @@
-"""Offline tests of the HR onboarding recipe. Copyright (c) 2026 EmpowSec Corporation. MIT License."""
+"""Offline tests of the HR onboarding recipe. Copyright (c) 2026 empowsec Corporation. MIT License."""
 
 from __future__ import annotations
 

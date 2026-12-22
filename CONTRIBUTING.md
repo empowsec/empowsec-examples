@@ -11,7 +11,7 @@ Thank you for helping. Bug reports, fixes and new recipes are welcome.
 - Secrets only from environment variables or a secret store; never print them.
 - Anything that changes data, sends messages or posts somewhere needs a dry run.
 - Keep it short and readable: a recipe is meant to be copied and adapted.
-- ASCII text, LF line endings, the MIT notice (`Copyright (c) 2026 EmpowSec Corporation. MIT
+- ASCII text, LF line endings, the MIT notice (`Copyright (c) 2026 empowsec Corporation. MIT
   License.`) at the top of each source file. Example data uses `example.com` addresses and fictional
   names such as Jane Example.
 

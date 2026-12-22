@@ -3,7 +3,7 @@
 The recipe tests never reach the network: respx answers every request, and the answers are the
 response examples of the published OpenAPI description (changed where a test needs other figures).
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations

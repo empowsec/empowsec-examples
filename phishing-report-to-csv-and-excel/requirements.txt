@@ -1,4 +1,4 @@
-# The EmpowSec Python client (brings httpx):
+# The empowsec Python client (brings httpx):
 empowsec>=0.1.0,<0.2
 # For the Excel workbook (not needed with --no-excel):
 openpyxl>=3.1,<4

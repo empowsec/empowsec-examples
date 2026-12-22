@@ -1,4 +1,4 @@
-# Zapier and Make: call the EmpowSec API without code
+# Zapier and Make: call the empowsec API without code
 
 Ready-made requests for the **Webhooks by Zapier** action (*Custom Request*) and the **Make HTTP**
 module (*Make a request*): add new hires from any HR tool, form or spreadsheet, deactivate leavers,
@@ -25,7 +25,7 @@ tests of this repository.
 
 ## The API key
 
-Create a Company API key in EmpowSec (company settings > API) with only the scopes your automation
+Create a Company API key in empowsec (company settings > API) with only the scopes your automation
 needs. Zapier and Make keep it in the step or connection configuration, so:
 
 - use a key for this automation only, and name it after it ("Zapier HR onboarding");
@@ -82,7 +82,7 @@ answer at most 100 rows a page (`meta.last_page` tells whether there are more).
 | 200 / 201 | Done. The answer has `data` (and `message`) | Map `data.id` for later steps |
 | 401 | Key missing, wrong or revoked | Check the `Authorization` header (`Bearer ` + key) |
 | 403 | Missing scope (`error.message` names it) or API access not in the plan | Add the scope to the key |
-| 422 `INVITATION_SENT` | The address already has an EmpowSec account; it was invited | Nothing: the person joins once they accept |
+| 422 `INVITATION_SENT` | The address already has an empowsec account; it was invited | Nothing: the person joins once they accept |
 | 422 `SEAT_LIMIT_REACHED` | No seats left | Free or buy seats |
 | 422 `VALIDATION_ERROR` | A field is invalid; `errors` names it | Fix the mapping |
 | 429 | More than 60 requests a minute for this key | Zapier: turn on autoreplay. Make: add a Break error handler with retries |

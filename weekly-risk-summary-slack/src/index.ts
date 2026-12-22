@@ -1,8 +1,8 @@
-// Posts the weekly EmpowSec summary to Slack.
+// Posts the weekly empowsec summary to Slack.
 //
 //   EMPOWSEC_API_KEY=csk_... SLACK_WEBHOOK_URL=https://hooks.slack.com/... node dist/index.js [--dry-run]
 //
-// Copyright (c) 2026 EmpowSec Corporation. MIT License.
+// Copyright (c) 2026 empowsec Corporation. MIT License.
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { CompanyClient, EmpowSecError } from '@empowsec/api';
@@ -49,7 +49,7 @@ export async function main(argv: string[], deps: MainDependencies = {}): Promise
     });
   } catch (error) {
     if (error instanceof EmpowSecError) {
-      err(`EmpowSec API error: ${error.message}`);
+      err(`empowsec API error: ${error.message}`);
       return 1;
     }
     if (error instanceof RangeError) {

@@ -1,7 +1,7 @@
 # HR new hire onboarding and offboarding
 
-A small web endpoint that receives webhooks from your HR system and keeps EmpowSec in step: new hires
-become EmpowSec users (with an invitation e-mail), changes update department, job title and office,
+A small web endpoint that receives webhooks from your HR system and keeps empowsec in step: new hires
+become empowsec users (with an invitation e-mail), changes update department, job title and office,
 rehires are reactivated, leavers are deactivated (or removed). Signatures are checked, and every
 delivery can be repeated safely: the person is looked up by e-mail address first, so a retried
 webhook changes nothing twice.
@@ -24,12 +24,12 @@ webhook changes nothing twice.
 | `GET /healthz` | none | Shows whether dry run is on and which sources are enabled |
 
 A source is enabled only when its secret is set. Wrong or old signatures get `401`, unknown sources
-`404`, bodies that are not understood `400`. When the EmpowSec API or Personio cannot be reached, the
+`404`, bodies that are not understood `400`. When the empowsec API or Personio cannot be reached, the
 answer is `503` so the HR system delivers again later.
 
 **What each event does**
 
-| Event | Generic | BambooHR (`fields.status`) | Personio | EmpowSec |
+| Event | Generic | BambooHR (`fields.status`) | Personio | empowsec |
 |---|---|---|---|---|
 | Hire / change | `employee.hired`, `employee.updated` | `Active` | `person.created`, `person.updated` with `status` `ACTIVE` | Create the user (`send_invite`), or update department / job title / office, or reactivate |
 | Leave | `employee.terminated` | `Inactive` | `person.updated` with `status` `INACTIVE` | Deactivate (default) or remove (`OFFBOARD_MODE=remove`) |
@@ -41,14 +41,14 @@ Each answer lists what happened per person:
 {"dry_run": false, "results": [{"action": "join", "email": "jane.example@example.com", "status": "created", "detail": "", "reference": "E-1001"}]}
 ```
 
-`status` is one of `created`, `invited` (the address already has an EmpowSec account; the person
+`status` is one of `created`, `invited` (the address already has an empowsec account; the person
 joins when they accept), `updated`, `reactivated`, `deactivated`, `removed`, `unchanged`,
 `not_found`, `skipped`, `refused` (with the API's code in `detail`, for example `ADMIN_PROTECTED`:
 an API key cannot change a Company Admin, or `SEAT_LIMIT_REACHED`), or `would_*` in a dry run.
 
 ## Setup
 
-1. **EmpowSec key.** Company settings > API: an API key with `users:read` and `users:write` (and
+1. **empowsec key.** Company settings > API: an API key with `users:read` and `users:write` (and
    `users:delete` if leavers should be removed rather than deactivated).
 2. **Install:**
 

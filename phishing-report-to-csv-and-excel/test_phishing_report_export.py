@@ -1,4 +1,4 @@
-"""Offline tests of the phishing report export. Copyright (c) 2026 EmpowSec Corporation. MIT License."""
+"""Offline tests of the phishing report export. Copyright (c) 2026 empowsec Corporation. MIT License."""
 
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ def test_main_with_a_date_range_and_no_excel(
 def test_main_reports_api_errors(api: respx.MockRouter, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     mock_operation(api, "companyPhishingReport", status=401, json=example("companyRiskScores", "401"))
     assert main(["--month", "2026-11", "--out", str(tmp_path)]) == 1
-    assert "EmpowSec API error" in capsys.readouterr().err
+    assert "empowsec API error" in capsys.readouterr().err
 
 
 def test_main_needs_both_dates() -> None:

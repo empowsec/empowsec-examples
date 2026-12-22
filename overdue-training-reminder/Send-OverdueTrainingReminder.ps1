@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    E-mails each manager a list of their people with overdue EmpowSec training (Microsoft Graph sendMail).
+    E-mails each manager a list of their people with overdue empowsec training (Microsoft Graph sendMail).
 
 .DESCRIPTION
-    1. Lists the active members of your company (EmpowSec Company API, GET /api/v1/company/users).
+    1. Lists the active members of your company (empowsec Company API, GET /api/v1/company/users).
     2. Reads each member's training assignments (GET /api/v1/company/users/{id}/training) and keeps the
        assignments with is_overdue = true.
     3. Looks up each person's manager in Microsoft Entra ID (Graph, $expand=manager).
@@ -16,7 +16,7 @@
       EMPOWSEC_API_KEY (csk_..., scope users:read)  or  EMPOWSEC_CLIENT_ID + EMPOWSEC_CLIENT_SECRET
       GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET (app registration, see README.md)
 
-    Copyright (c) 2026 EmpowSec Corporation. MIT License.
+    Copyright (c) 2026 empowsec Corporation. MIT License.
 
 .PARAMETER From
     Mailbox the reminders are sent from, for example security-awareness@example.com. Default: $env:GRAPH_SENDER.
@@ -26,7 +26,7 @@
     in the output and skipped.
 
 .PARAMETER Department
-    Only members of this department (exact name as in EmpowSec).
+    Only members of this department (exact name as in empowsec).
 
 .PARAMETER MinDaysOverdue
     Only assignments at least this many days past their due date (default 0 = every overdue assignment).
@@ -123,7 +123,7 @@ function Invoke-WithRetry {
         [hashtable] $Headers = @{},
         [string] $Body,
         [string] $ContentType = 'application/json',
-        [string] $Service = 'EmpowSec'
+        [string] $Service = 'empowsec'
     )
     for ($attempt = 0; ; $attempt++) {
         $answer = Invoke-HttpJson -Method $Method -Uri $Uri -Headers $Headers -Body $Body -ContentType $ContentType

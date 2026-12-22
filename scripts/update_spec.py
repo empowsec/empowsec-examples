@@ -6,7 +6,7 @@
 After an update, run the tests: ``tests/test_spec_parity.py`` reports recipes that use operations
 or paths the description no longer has, and the recipe tests answer requests from its examples.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations

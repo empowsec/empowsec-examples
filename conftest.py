@@ -1,6 +1,6 @@
 """Shared pytest fixtures for the Python recipes. Every test runs offline.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations

@@ -31,13 +31,13 @@ simulation results and training progress of the last seven days, as an Adaptive 
    channel and copy the URL. The URL contains a signature: keep it secret. The workflow runs as the
    person who created it; give it a co-owner or create it with a service account so it keeps
    working when people leave.
-2. **EmpowSec key.** In EmpowSec, company settings > API, create an API key with only
+2. **empowsec key.** In empowsec, company settings > API, create an API key with only
    `reports:read`.
 3. **Install** (Python 3.9 or newer):
 
    ```bash
    python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt                    # installs the EmpowSec client
+   pip install -r requirements.txt                    # installs the empowsec client
    ```
 
 4. **Configure** with environment variables (see [`.env.example`](.env.example)):
@@ -48,7 +48,7 @@ simulation results and training progress of the last seven days, as an Adaptive 
    | `EMPOWSEC_CLIENT_ID`, `EMPOWSEC_CLIENT_SECRET` | instead of the key | OAuth client with `reports:read` |
    | `TEAMS_WEBHOOK_URL` | yes, unless `--dry-run` | The Workflows webhook URL |
    | `SUMMARY_TITLE` | no | Card title |
-   | `EMPOWSEC_APP_URL` | no | Target of the *Open EmpowSec* button (default `https://app.empowsec.com`) |
+   | `EMPOWSEC_APP_URL` | no | Target of the *Open empowsec* button (default `https://app.empowsec.com`) |
 
 ## Run
 
@@ -74,7 +74,7 @@ To try the card without posting, paste the `content` part of the dry-run output 
 example data of the API description. In Teams it shows as:
 
 ```
-EmpowSec weekly security awareness summary
+empowsec weekly security awareness summary
 2026-12-12 to 2026-12-18 (UTC)
 
 Human risk
@@ -90,14 +90,14 @@ Phishing simulations (e-mail)
   Campaigns 3, E-mails sent 270, Click rate 7.4 %, Report rate 23.7 %
 Training
   Assignments 120, Completed 90, Completion rate 75.0 %, Overdue now 6
-[Open EmpowSec]
+[Open empowsec]
 ```
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `EmpowSec API error: ... 401` | Key missing, wrong or revoked, or a Partner key (`rsk_`): use a Company key (`csk_`). |
+| `empowsec API error: ... 401` | Key missing, wrong or revoked, or a Partner key (`rsk_`): use a Company key (`csk_`). |
 | `... 403 FORBIDDEN Missing required scope` | Give the key `reports:read`. |
 | `... 403 API_NOT_INCLUDED` | API access is not part of your plan. |
 | `... 429` | More than 60 requests a minute for this key; the client waits and retries. |

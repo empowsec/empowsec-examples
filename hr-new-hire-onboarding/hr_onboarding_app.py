@@ -6,7 +6,7 @@
 Put it behind HTTPS (a reverse proxy or your platform's TLS). A source is enabled only when its
 secret is set (see .env.example).
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ def create_app(
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
     if settings.dry_run:
-        log.warning("DRY_RUN is on: changes are logged, nothing is written to EmpowSec")
+        log.warning("DRY_RUN is on: changes are logged, nothing is written to empowsec")
 
     @app.get("/healthz")
     def health() -> dict[str, Any]:
@@ -75,8 +75,8 @@ def create_app(
             return {"error": "HR system lookup failed, try again later"}, 503
         except EmpowSecError as error:
             # Rate limit, outage or credentials: answer 503 so the HR system delivers again later.
-            log.error("EmpowSec API error for a %s delivery: %s", source, error)
-            return {"error": "EmpowSec API error, try again later"}, 503
+            log.error("empowsec API error for a %s delivery: %s", source, error)
+            return {"error": "empowsec API error, try again later"}, 503
         for outcome in outcomes:
             log.info("%s %s %s: %s %s", source, outcome.action, outcome.email, outcome.status, outcome.detail)
         return {"dry_run": settings.dry_run, "results": [outcome.as_dict() for outcome in outcomes]}, 200

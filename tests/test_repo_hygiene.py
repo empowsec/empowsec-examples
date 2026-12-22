@@ -1,6 +1,6 @@
 """Repository rules: ASCII and LF text, license notices, no credentials, every recipe documented.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from spec_mock import ROOT
 
 SKIP_DIRS = {".git", ".venv", "node_modules", "dist", "__pycache__", ".mypy_cache", ".ruff_cache", ".pytest_cache"}
 TEXT_SUFFIXES = {".py", ".ts", ".ps1", ".json", ".md", ".yml", ".yaml", ".toml", ".txt", ".csv", ".example", ""}
-NOTICE = "Copyright (c) 2026 EmpowSec Corporation"
+NOTICE = "Copyright (c) 2026 empowsec Corporation"
 TOKEN = re.compile(r"\b(?:csk|rsk|cst|rst)_[A-Za-z0-9]{16,}")
 SLACK_HOOK = re.compile(r"hooks\.slack\.com/services/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+")
 UPSTREAM_COPIES = {Path("spec", "empowsec-api.yaml")}

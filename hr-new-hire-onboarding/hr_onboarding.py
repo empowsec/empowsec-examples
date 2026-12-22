@@ -1,14 +1,14 @@
-"""Turn HR webhooks (new hire, change, leaver) into EmpowSec users, idempotently.
+"""Turn HR webhooks (new hire, change, leaver) into empowsec users, idempotently.
 
 The functions here do the work; ``hr_onboarding_app.py`` puts them behind a small web endpoint.
 
 - ``verify_*``: check the HMAC signature of a webhook (generic JSON, BambooHR, Personio).
 - ``parse_*``: turn a webhook body into ``Change`` objects (join or leave).
-- ``apply_change``: look the person up in EmpowSec by e-mail address and create, update,
+- ``apply_change``: look the person up in empowsec by e-mail address and create, update,
   reactivate, deactivate or remove them. Running the same change twice changes nothing the
   second time, so HR systems may retry deliveries safely.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations
@@ -348,7 +348,7 @@ def find_member(client: CompanyClient, email: str) -> Optional[CompanyUser]:
 
 
 def apply_change(client: CompanyClient, change: Change, settings: Settings) -> Outcome:
-    """Bring EmpowSec in line with one change. Safe to repeat."""
+    """Bring empowsec in line with one change. Safe to repeat."""
     outcome = Outcome(action=change.action, email=change.email, status="skipped", reference=change.reference)
     if change.action == "skip":
         outcome.detail = change.detail
@@ -384,7 +384,7 @@ def _join(
             client.users.create(name=person.name, email=person.email, send_invite=settings.send_invite, **optional)
         except InvitationSentError:
             outcome.status = "invited"
-            outcome.detail = "the address already has an EmpowSec account; it joins once the invitation is accepted"
+            outcome.detail = "the address already has an empowsec account; it joins once the invitation is accepted"
             return outcome
         except UnprocessableEntityError:
             # A parallel delivery of the same webhook may have created the user a moment ago.

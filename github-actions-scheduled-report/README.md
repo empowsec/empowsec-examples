@@ -32,7 +32,7 @@ the credentials in repository secrets. No server needed.
 
    For OAuth instead of an API key, add `EMPOWSEC_CLIENT_ID` and `EMPOWSEC_CLIENT_SECRET` as
    secrets and pass them in the step's `env:` instead of `EMPOWSEC_API_KEY`.
-4. Test: Actions > *Weekly EmpowSec summary* > *Run workflow*. A manual run is a dry run by default:
+4. Test: Actions > *Weekly empowsec summary* > *Run workflow*. A manual run is a dry run by default:
    the Teams message is printed in the log, nothing is posted. Untick *dry run* to post.
 
 ## Good to know
@@ -40,7 +40,7 @@ the credentials in repository secrets. No server needed.
 - Secrets are passed to the scripts as environment variables only, never on the command line, and
   GitHub masks them in logs.
 - Use a dedicated API key with only `reports:read`, so a leaked key can read reports but change
-  nothing. Rotate it in EmpowSec and update the secret.
+  nothing. Rotate it in empowsec and update the secret.
 - Scheduled runs can start some minutes late when GitHub is busy. Change the times with the `cron`
   lines (UTC).
 - GitHub turns off scheduled workflows of public repositories after 60 days without activity;

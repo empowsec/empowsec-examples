@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Brand name written as empowsec.
+
 ## 0.1.0 - 2026-12-18
 
 First release.

@@ -1,13 +1,13 @@
-"""Export the monthly EmpowSec phishing simulation report (e-mail, SMS, voice) to CSV files and an Excel workbook.
+"""Export the monthly empowsec phishing simulation report (e-mail, SMS, voice) to CSV files and an Excel workbook.
 
     export EMPOWSEC_API_KEY="csk_..."                     # scope: reports:read (or phishing:read)
     python phishing_report_export.py                       # last calendar month
     python phishing_report_export.py --month 2026-11 --out reports
     python phishing_report_export.py --start 2026-09-01 --end 2026-11-30 --no-excel
 
-Read-only: the script changes nothing in EmpowSec.
+Read-only: the script changes nothing in empowsec.
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations
@@ -135,13 +135,13 @@ def export(
         written.append(path)
     if excel:
         path = out_dir / f"phishing-{label}.xlsx"
-        write_excel(tables, path, f"EmpowSec phishing simulations, campaigns created {start} to {end}")
+        write_excel(tables, path, f"empowsec phishing simulations, campaigns created {start} to {end}")
         written.append(path)
     return written
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Export the EmpowSec phishing report to CSV and Excel.")
+    parser = argparse.ArgumentParser(description="Export the empowsec phishing report to CSV and Excel.")
     parser.add_argument("--month", help="YYYY-MM (default: the last full calendar month)")
     parser.add_argument("--start", type=dt.date.fromisoformat, help="first day, YYYY-MM-DD (instead of --month)")
     parser.add_argument("--end", type=dt.date.fromisoformat, help="last day, YYYY-MM-DD (inclusive)")
@@ -162,7 +162,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         with CompanyClient() as client:
             written = export(client, start, end, args.out, label=label, excel=not args.no_excel)
     except EmpowSecError as error:
-        print(f"EmpowSec API error: {error}", file=sys.stderr)
+        print(f"empowsec API error: {error}", file=sys.stderr)
         return 1
     for path in written:
         print(path)

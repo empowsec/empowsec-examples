@@ -1,7 +1,7 @@
-"""Post a weekly EmpowSec security awareness summary to a Microsoft Teams channel.
+"""Post a weekly empowsec security awareness summary to a Microsoft Teams channel.
 
 Reads the risk score distribution, the e-mail phishing report and the training report of the last
-seven days from the EmpowSec Company API and posts them as an Adaptive Card to a Teams Workflows
+seven days from the empowsec Company API and posts them as an Adaptive Card to a Teams Workflows
 webhook ("Post to a channel when a webhook request is received").
 
     export EMPOWSEC_API_KEY="csk_..."            # scope: reports:read
@@ -9,7 +9,7 @@ webhook ("Post to a channel when a webhook request is received").
     python weekly_risk_summary_teams.py --dry-run    # print the card, post nothing
     python weekly_risk_summary_teams.py
 
-Copyright (c) 2026 EmpowSec Corporation. MIT License.
+Copyright (c) 2026 empowsec Corporation. MIT License.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ import httpx
 from empowsec import CompanyClient, EmpowSecError
 from empowsec.models import CompanyPhishingReport, CompanyTrainingReport, RiskScoreReport
 
-DEFAULT_TITLE = "EmpowSec weekly security awareness summary"
+DEFAULT_TITLE = "empowsec weekly security awareness summary"
 DEFAULT_APP_URL = "https://app.empowsec.com"
 
 
@@ -159,7 +159,7 @@ def build_card(
         "type": "AdaptiveCard",
         "version": "1.4",
         "body": body,
-        "actions": [{"type": "Action.OpenUrl", "title": "Open EmpowSec", "url": app_url}],
+        "actions": [{"type": "Action.OpenUrl", "title": "Open empowsec", "url": app_url}],
     }
 
 
@@ -190,7 +190,7 @@ def post_to_teams(webhook_url: str, message: dict[str, Any], http: Optional[http
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Post the weekly EmpowSec summary to Microsoft Teams.")
+    parser = argparse.ArgumentParser(description="Post the weekly empowsec summary to Microsoft Teams.")
     parser.add_argument("--days", type=int, default=7, help="days to cover, including today (default 7)")
     parser.add_argument("--dry-run", action="store_true", help="print the Teams message as JSON, post nothing")
     parser.add_argument(
@@ -210,7 +210,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         with CompanyClient() as client:
             summary = collect(client, days=args.days)
     except EmpowSecError as error:
-        print(f"EmpowSec API error: {error}", file=sys.stderr)
+        print(f"empowsec API error: {error}", file=sys.stderr)
         return 1
 
     message = teams_message(

@@ -8,7 +8,7 @@
         Set-Secret -Vault EmpowSec -Name EmpowSecApiKey          # csk_..., scope users:read
         Set-Secret -Vault EmpowSec -Name GraphClientSecret
 
-    Copyright (c) 2026 EmpowSec Corporation. MIT License.
+    Copyright (c) 2026 empowsec Corporation. MIT License.
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param()

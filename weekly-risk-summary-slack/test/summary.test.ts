@@ -1,7 +1,7 @@
-// Offline tests: the EmpowSec API and Slack are answered by a fake fetch built from the examples
+// Offline tests: the empowsec API and Slack are answered by a fake fetch built from the examples
 // in ../spec/empowsec-api.yaml.
 //
-// Copyright (c) 2026 EmpowSec Corporation. MIT License.
+// Copyright (c) 2026 empowsec Corporation. MIT License.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -81,7 +81,7 @@ describe('collect and buildMessage', () => {
     expect(message.text).toContain('average risk score 31.4');
     expect(message.blocks[0]).toEqual({
       type: 'header',
-      text: { type: 'plain_text', text: 'EmpowSec weekly security awareness summary' },
+      text: { type: 'plain_text', text: 'empowsec weekly security awareness summary' },
     });
   });
 
@@ -173,7 +173,7 @@ describe('main', () => {
     const errors: string[] = [];
     const code = await main(['--dry-run'], { env: {}, client: client(denied), err: (l) => errors.push(l) });
     expect(code).toBe(1);
-    expect(errors[0]).toContain('EmpowSec API error');
+    expect(errors[0]).toContain('empowsec API error');
   });
 });
 
